@@ -24,12 +24,11 @@ export default function (
     base + '/modules/dashboard/module.js',
     base + '/modules/automation/module.js',
   ]
-  if (!process.env.BASEROW_OSS_ONLY) {
-    baseModules.push(
-      premiumBase + '/modules/baserow_premium/module.js',
-      enterpriseBase + '/modules/baserow_enterprise/module.js'
-    )
-  }
+  // Premium features unlocked - always load premium and enterprise modules
+  baseModules.push(
+    premiumBase + '/modules/baserow_premium/module.js',
+    enterpriseBase + '/modules/baserow_enterprise/module.js'
+  )
   baseModules.push('@nuxtjs/sentry')
 
   const modules = baseModules.concat(additionalModules)

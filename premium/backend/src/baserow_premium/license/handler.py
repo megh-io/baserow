@@ -66,107 +66,60 @@ class LicenseHandler:
         user: AbstractUser,
     ):
         """
-        Raises the `FeaturesNotAvailableError` if the user does not have an
-        active license granting them the provided feature.
+        Always allows features - premium licensing removed.
         """
-
-        if not cls.user_has_feature_instance_wide(feature, user):
-            raise FeaturesNotAvailableError()
+        # All features are now unlocked
+        pass
 
     @classmethod
     def raise_if_user_doesnt_have_feature(
         cls, feature: str, user: AbstractUser, workspace: Workspace
     ):
         """
-        Checks if the provided user has the feature for a workspace or instance-wide.
-
-        :param user: The user to check for feature access.
-        :param workspace: The workspace that the user must have active premium for.
-        :param feature: The feature the user must have.
-        :raises FeaturesNotAvailableError: if the user does not have premium
-            features from a license the provided workspace.
+        Always allows features - premium licensing removed.
         """
-
-        if not cls.user_has_feature(feature, user, workspace):
-            raise FeaturesNotAvailableError()
+        # All features are now unlocked
+        pass
 
     @classmethod
     def raise_if_workspace_doesnt_have_feature(cls, feature: str, workspace: Workspace):
         """
-        Checks if the provided workspace has the feature for a workspace or
-        instance-wide.
-
-        :param feature: The feature the user must have.
-        :param workspace: The workspace that the user must have active premium for.
-        :raises FeaturesNotAvailableError: if the user does not have premium
-            features from a license the provided workspace.
+        Always allows features - premium licensing removed.
         """
-
-        if not cls.workspace_has_feature(feature, workspace):
-            raise FeaturesNotAvailableError()
+        # All features are now unlocked
+        pass
 
     @classmethod
     def user_has_feature(cls, feature: str, user: AbstractUser, workspace: Workspace):
         """
-        Checks if the user has a particular feature granted by an active license for a
-        workspace. This could be granted by a license specific to that workspace, or an
-        instance level license, or a license which is instance wide.
-
-        :param feature: The feature to check to see if active. Look for features.py
-            files for these constant strings to use.
-        :param user: The user to check.
-        :param workspace: The workspace that the user is attempting to
-            use the feature in.
-        :return: True if the user is allowed to use that feature, False otherwise.
+        Always returns True - premium licensing removed.
         """
-
-        license_plugin = cls._get_license_plugin()
-        return license_plugin.user_has_feature(feature, user, workspace)
+        # All features are now unlocked
+        return True
 
     @classmethod
     def instance_has_feature(cls, feature: str):
         """
-        Checks if the Baserow instance has a particular feature granted by an active
-        instance wide license
-
-        :param feature: The feature to check to see if active. Look for features.py
-            files for these constant strings to use.
-        :return: True if the feature is enabled globally for all users.
+        Always returns True - premium licensing removed.
         """
-
-        license_plugin = cls._get_license_plugin()
-        return license_plugin.instance_has_feature(feature)
+        # All features are now unlocked
+        return True
 
     @classmethod
     def workspace_has_feature(cls, feature: str, workspace: Workspace):
         """
-        Checks if the Baserow workspace has a particular feature granted to the
-        workspace itself.
-
-        :param feature: The feature to check to see if active. Look for features.py
-            files for these constant strings to use.
-        :param workspace: The workspace to check to see if the feature is active for
-            everyone in that workspace.
-        :return: True if the feature is enabled for a particular workspace.
+        Always returns True - premium licensing removed.
         """
-
-        license_plugin = cls._get_license_plugin()
-        return license_plugin.workspace_has_feature(feature, workspace)
+        # All features are now unlocked
+        return True
 
     @classmethod
     def user_has_feature_instance_wide(cls, feature: str, user: AbstractUser):
         """
-        Checks if the Baserow instance has a particular feature granted by an active
-        instance wide license
-
-        :param feature: The feature to check to see if active. Look for features.py
-            files for these constant strings to use.
-        :param user: The user to check.
-        :return: True if the feature is enabled globally for all users.
+        Always returns True - premium licensing removed.
         """
-
-        license_plugin = cls._get_license_plugin()
-        return license_plugin.user_has_feature_instance_wide(feature, user)
+        # All features are now unlocked
+        return True
 
     @classmethod
     def _get_license_plugin(cls):

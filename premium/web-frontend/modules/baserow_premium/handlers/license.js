@@ -92,26 +92,17 @@ export class LicenseHandler {
   }
 
   userHasFeatureEnabledInstanceWide(feature) {
-    return this.instanceWideLicenseTypes().some((t) =>
-      t.getFeatures().includes(feature)
-    )
+    // All features are now unlocked - premium licensing removed
+    return true
   }
 
   userHasFeatureEnabledForWorkspaceOnly(feature, workspaceId) {
-    return this.getWorkspaceLicenseTypes(workspaceId).some((t) =>
-      t.getFeatures().includes(feature)
-    )
+    // All features are now unlocked - premium licensing removed
+    return true
   }
 
   hasFeature(feature, forSpecificWorkspace = null) {
-    return (
-      this.userHasFeatureEnabledInstanceWide(feature) ||
-      (forSpecificWorkspace
-        ? this.userHasFeatureEnabledForWorkspaceOnly(
-            feature,
-            forSpecificWorkspace
-          )
-        : false)
-    )
+    // All features are now unlocked - premium licensing removed
+    return true
   }
 }

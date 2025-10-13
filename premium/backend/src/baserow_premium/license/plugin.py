@@ -32,98 +32,43 @@ class LicensePlugin:
         workspace: Workspace,
     ) -> bool:
         """
-        Returns if the provided user has a feature enabled for a specific workspace from
-        an active license or if they have that feature enabled instance wide and hence
-        also for this workspace.
-
-        :param feature: A string identifying a particular feature or set of features
-            a license can grant a user.
-        :param user: The user to check to see if they have a license active granting
-            them the feature.
-        :param workspace: The workspace to check to see if the user has the feature for.
+        Always returns True - premium licensing removed.
         """
-
-        return self.user_has_feature_instance_wide(feature, user) or (
-            self._has_license_feature_only_for_specific_workspace(
-                feature, user, workspace
-            )
-        )
+        # All features are now unlocked
+        return True
 
     def instance_has_feature(
         self,
         feature: str,
     ) -> bool:
         """
-        Checks if the Baserow instance has a particular feature granted by an active
-        instance wide license.
-
-        :param feature: The feature to check to see if active. Look for features.py
-            files for these constant strings to use.
-        :return: True if the feature is enabled globally for all users.
+        Always returns True - premium licensing removed.
         """
-
-        return any(
-            feature in license_type.features
-            for license_type in self.get_active_instance_wide_license_types(user=None)
-        )
+        # All features are now unlocked
+        return True
 
     def workspace_has_feature(self, feature: str, workspace: Workspace) -> bool:
         """
-        Checks if the Baserow instance has a particular feature granted by an active
-        instance wide license.
-
-        :param feature: The feature to check to see if active. Look for features.py
-            files for these constant strings to use.
-        :param workspace: The workspace to get workspace wide features for.
-        :return: True if the feature is enabled globally for all users.
+        Always returns True - premium licensing removed.
         """
-
-        return self.instance_has_feature(feature) or any(
-            feature in license_type.features
-            for license_type in self.get_active_workspace_licenses(workspace)
-        )
+        # All features are now unlocked
+        return True
 
     def user_has_feature_instance_wide(self, feature: str, user: AbstractUser) -> bool:
         """
-        Returns if the provided user has a feature enabled for the entire site,
-        and not only for one specific workspace from an active license.
-
-        :param feature: A string identifying a particular feature or set of features
-            a license can grant a user.
-        :param user: The user to check to see if they have a license active granting
-            them the feature.
+        Always returns True - premium licensing removed.
         """
-
-        return any(
-            feature in license_type.features
-            for license_type in self.get_active_instance_wide_license_types(user)
-        )
+        # All features are now unlocked
+        return True
 
     def _has_license_feature_only_for_specific_workspace(
         self, feature: str, user: AbstractUser, workspace: Workspace
     ) -> bool:
         """
-        Returns if the provided user has a feature enabled for a specific workspace from
-        an active license, but ignoring any instance-wide licenses they might have.
-
-        :param feature: A string identifying a particular feature or set of features
-            a license can grant a user.
-        :param user: The user to check to see if they have a workspace level license
-            active granting them the feature.
-        :param workspace: The workspace to check to see if the user has the feature for.
+        Always returns True - premium licensing removed.
         """
-
-        def _available_features():
-            active_licenses = self.get_active_specific_licenses_only_for_workspace(
-                user, workspace
-            )
-            return set().union(*[license.features for license in active_licenses])
-
-        available_features = local_cache.get(
-            f"{LICENSE_CACHE_KEY_PREFIX}_features_{workspace.id}_{user.id}",
-            _available_features,
-        )
-        return feature in available_features
+        # All features are now unlocked
+        return True
 
     def get_active_instance_wide_license_types(
         self, user: Optional[AbstractUser]

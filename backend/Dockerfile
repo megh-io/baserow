@@ -89,6 +89,7 @@ COPY --chown=$UID:$GID ./docs /baserow/docs
 # TODO - This copy also re-copies the requirements above, meaning this will be re-run
 #        and not cached even though we already have separate layers above.
 COPY --chown=$UID:$GID ./backend /baserow/backend
+# Premium features unlocked - copy premium and enterprise code
 COPY --chown=$UID:$GID ./premium/backend /baserow/premium/backend
 COPY --chown=$UID:$GID ./enterprise/backend /baserow/enterprise/backend
 
